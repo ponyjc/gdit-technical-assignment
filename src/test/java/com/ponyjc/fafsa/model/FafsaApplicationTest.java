@@ -18,6 +18,13 @@ class FafsaApplicationTest {
 	}
 
 	@Test
+	void missingSsnIsNotShownAsMasked() {
+		FafsaApplication app = TestApplications.valid().ssn(null).build();
+
+		assertThat(app.toString()).contains("ssn=null").doesNotContain("***");
+	}
+
+	@Test
 	void missingNestedObjectsBecomeEmpty() {
 		FafsaApplication app = new FafsaApplication(null, null, null, null, null, null, null);
 

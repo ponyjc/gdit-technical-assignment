@@ -104,6 +104,13 @@ class ValidationApiTest {
 				.andExpect(status().isBadRequest());
 	}
 
+	@Test
+	void requestWithoutBodyIsRejected() throws Exception {
+		send("")
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.detail", containsString("Send a JSON object")));
+	}
+
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', quoteCharacter = '`', textBlock = """
 			"2003-05-15"       | "2003-13-45"         | studentInfo.dateOfBirth

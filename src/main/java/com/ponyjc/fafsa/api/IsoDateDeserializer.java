@@ -20,7 +20,8 @@ class IsoDateDeserializer extends StdDeserializer<LocalDate> {
 	@Override
 	public LocalDate deserialize(JsonParser parser, DeserializationContext context) {
 		if (!parser.hasToken(JsonToken.VALUE_STRING)) {
-			return (LocalDate) context.handleUnexpectedToken(getValueType(context), parser);
+			throw context.wrongTokenException(parser, getValueType(context), JsonToken.VALUE_STRING,
+					"expected YYYY-MM-DD text");
 		}
 		String text = parser.getString();
 		if (text.isBlank()) {
@@ -30,7 +31,7 @@ class IsoDateDeserializer extends StdDeserializer<LocalDate> {
 			return LocalDate.parse(text);
 		}
 		catch (DateTimeParseException ex) {
-			return (LocalDate) context.handleWeirdStringValue(LocalDate.class, text, "expected YYYY-MM-DD");
+			throw context.weirdStringException(text, LocalDate.class, "expected YYYY-MM-DD");
 		}
 	}
 

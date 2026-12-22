@@ -15,6 +15,9 @@ Each phase is one commit that builds and passes.
 
 Test command: `.\mvnw.cmd test`
 
+Coverage command: `.\mvnw.cmd verify`. It fails if any class is below 90% line or branch coverage, and writes the report to
+`target/site/jacoco/index.html`.
+
 ## 2. Classes
 
 Base package `com.ponyjc.fafsa`.
@@ -186,6 +189,7 @@ The fixed test clock is 2026-06-15 UTC. "Skipped" means `appliesTo` returns fals
 | `householdBelowOneFails` | error on `household.numberInHousehold` |
 | `negativeCollegeCountFails` | error on `household.numberInCollege` |
 | `presentCountIsCheckedWhenOtherIsMissing` | college `-1`, no household size: fails |
+| `missingCollegeCountIsNotCompared` | household size only: applies and passes |
 | `skippedWithoutEitherCount` | skipped |
 
 ### `StateCodeRuleTest`
@@ -215,6 +219,7 @@ The fixed test clock is 2026-06-15 UTC. "Skipped" means `appliesTo` returns fals
 | Test | Expected |
 |---|---|
 | `toStringMasksSsns` | neither student nor spouse SSN appears |
+| `missingSsnIsNotShownAsMasked` | `ssn=null`, not `***` |
 | `missingNestedObjectsBecomeEmpty` | student, spouse, household and income are not `null` |
 | `blankStringsBecomeNull` | blank names, SSNs and state are `null`; other values are unchanged |
 
@@ -228,13 +233,19 @@ The fixed test clock is 2026-06-15 UTC. "Skipped" means `appliesTo` returns fals
 | `emptyObjectReportsRequiredFields` | `200`, `INVALID` |
 | `blankValuesCountAsMissing` (enum, date, number and text fields) | reported by `REQUIRED_FIELDS` |
 | `malformedJsonIsRejected` | `400` |
+| `requestWithoutBodyIsRejected` | `400` asking for a JSON object |
 | `unreadableValueIsRejected` (bad date, numeric or array date, `"maybe"`, enum `0`, count `1.5`, text/number/boolean swaps) | `400` naming the field |
 | `unknownFieldIsRejected` | `400` |
 | `responseNeverEchoesSsn` | submitted SSN absent from the body |
 | `unreadableRequestDoesNotLeakValues` | submitted value absent from the `400` body and the logs |
 
 The two sample payloads from the assignment are stored in `src/test/resources`.
-This class starts the whole application, so it replaces the generated context test from phase 1.
+
+### `FafsaEditProcessorApplicationTest` (real server and clock)
+
+| Test | Expected |
+|---|---|
+| `startsAndValidatesAnApplicationOverHttp` | started through `main`, the valid sample returns `200`, `VALID` |
 
 ## 4. Phases
 

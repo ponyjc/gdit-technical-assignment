@@ -51,6 +51,14 @@ class HouseholdRuleTest {
 	}
 
 	@Test
+	void missingCollegeCountIsNotCompared() {
+		FafsaApplication app = household(4, null);
+
+		assertThat(rule.appliesTo(app)).isTrue();
+		assertThat(rule.validate(app)).isEmpty();
+	}
+
+	@Test
 	void skippedWithoutEitherCount() {
 		assertThat(rule.appliesTo(household(null, null))).isFalse();
 	}

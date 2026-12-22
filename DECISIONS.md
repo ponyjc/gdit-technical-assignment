@@ -71,6 +71,7 @@ With no failures the status is `VALID`.
 | Coercion | Text, numbers and booleans are not converted into each other. Fractional counts, numeric enum values and dates other than `YYYY-MM-DD` text are rejected | Silent conversion would hide bad data. The assignment does not require it either way; this accepts the types its samples use |
 | Error bodies | `400` problem response naming the field, never the submitted value | Parser messages quote values, which could include an SSN |
 | Persistence | None | Not required by the assignment |
+| Test coverage | `.\mvnw.cmd verify` fails if any class is below 90% line or branch coverage (JaCoCo, no exclusions) | Meets the team standard, however it is measured, and stops it slipping |
 
 ## Assumptions
 

@@ -21,7 +21,7 @@ class ValidationEngineTest {
 
 		assertThat(result.status()).isEqualTo(ValidationStatus.VALID);
 		assertThat(result.results())
-				.containsExactly(new RuleResult("FIRST", RuleOutcome.PASSED, ERROR, List.of()));
+				.containsExactly(new RuleResult("FIRST", RuleOutcome.PASSED, null, List.of()));
 	}
 
 	@Test
@@ -58,7 +58,7 @@ class ValidationEngineTest {
 
 		assertThat(result.status()).isEqualTo(ValidationStatus.VALID);
 		assertThat(result.results())
-				.containsExactly(new RuleResult("FIRST", RuleOutcome.SKIPPED, ERROR, List.of()));
+				.containsExactly(new RuleResult("FIRST", RuleOutcome.SKIPPED, null, List.of()));
 	}
 
 	@Test

@@ -30,8 +30,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	private static String detail(HttpMessageNotReadableException ex) {
 		String field = ex.getCause() instanceof JacksonException cause ? fieldPath(cause) : "";
 		return field.isEmpty()
-				? "The request body could not be read. Send a JSON object."
-				: "Could not read field '" + field + "'. Check its name, type and format.";
+				? "The request body could not be read. Send a JSON object with no repeated fields."
+				: "Could not read field '" + field + "'. Check its name, type and format, and that nothing is repeated.";
 	}
 
 	private static String fieldPath(JacksonException ex) {

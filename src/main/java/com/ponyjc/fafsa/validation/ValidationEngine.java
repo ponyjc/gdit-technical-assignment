@@ -24,11 +24,12 @@ public class ValidationEngine {
 
 	private static RuleResult run(ValidationRule rule, FafsaApplication app) {
 		if (!rule.appliesTo(app)) {
-			return new RuleResult(rule.code(), RuleOutcome.SKIPPED, rule.severity(), List.of());
+			return new RuleResult(rule.code(), RuleOutcome.SKIPPED, null, List.of());
 		}
 		List<FieldError> errors = List.copyOf(rule.validate(app));
-		RuleOutcome outcome = errors.isEmpty() ? RuleOutcome.PASSED : RuleOutcome.FAILED;
-		return new RuleResult(rule.code(), outcome, rule.severity(), errors);
+		return errors.isEmpty()
+				? new RuleResult(rule.code(), RuleOutcome.PASSED, null, errors)
+				: new RuleResult(rule.code(), RuleOutcome.FAILED, rule.severity(), errors);
 	}
 
 	private static ValidationStatus status(List<RuleResult> results) {

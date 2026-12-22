@@ -20,7 +20,12 @@ public interface ValidationRule {
 		return true;
 	}
 
-	/** Returns one error per problem found. An empty list means the rule passed. */
+	/**
+	 * Returns one error per problem found. An empty list means the rule passed.
+	 * <p>
+	 * Call this only when {@link #appliesTo} returns true. A rule may then read the data it checks without testing
+	 * for null. A rule that does not override {@code appliesTo} must cope with missing data here.
+	 */
 	List<FieldError> validate(FafsaApplication app);
 
 }

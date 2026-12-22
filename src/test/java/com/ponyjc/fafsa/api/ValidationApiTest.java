@@ -53,6 +53,7 @@ class ValidationApiTest {
 		send(VALID)
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.status").value("VALID"))
+				.andExpect(jsonPath("$.results[*].severity").isEmpty())
 				.andExpect(jsonPath("$.results[?(@.outcome == 'SKIPPED')].rule",
 						contains("MARITAL_STATUS", "INDEPENDENT_PARENT_INCOME")));
 	}
@@ -71,7 +72,8 @@ class ValidationApiTest {
 	void warningOnlyIsValidWithWarnings() throws Exception {
 		send(validWith("\"dependent\"", "\"independent\""))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.status").value("VALID_WITH_WARNINGS"));
+				.andExpect(jsonPath("$.status").value("VALID_WITH_WARNINGS"))
+				.andExpect(jsonPath("$.results[*].severity", contains("WARNING")));
 	}
 
 	@Test
@@ -138,6 +140,17 @@ class ValidationApiTest {
 		send(validWith("\"parentIncome\"", "\"parentsIncome\""))
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.detail", containsString("income.parentsIncome")));
+	}
+
+	@ParameterizedTest
+	@CsvSource(delimiter = '|', quoteCharacter = '`', textBlock = """
+			"studentIncome": 5000    | "studentIncome": -1000, "studentIncome": 5000
+			"stateOfResidence": "CA" | "stateOfResidence": "XX", "stateOfResidence": "CA"
+			""")
+	void repeatedFieldIsRejected(String original, String repeated) throws Exception {
+		send(validWith(original, repeated))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.detail", containsString("repeated")));
 	}
 
 	@Test

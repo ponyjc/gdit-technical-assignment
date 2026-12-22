@@ -19,6 +19,12 @@ class HouseholdRuleTest {
 		assertThat(rule.validate(household(4, numberInCollege))).isEmpty();
 	}
 
+	@ParameterizedTest
+	@ValueSource(ints = { 0, 1 })
+	void householdOfOnePasses(int numberInCollege) {
+		assertThat(rule.validate(household(1, numberInCollege))).isEmpty();
+	}
+
 	@Test
 	void moreInCollegeThanHouseholdFails() {
 		assertThat(rule.validate(household(2, 5)))

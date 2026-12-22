@@ -71,6 +71,7 @@ class ValidationEngineTest {
 						tuple("FIRST", RuleOutcome.FAILED),
 						tuple("SECOND", RuleOutcome.PASSED),
 						tuple("THIRD", RuleOutcome.FAILED));
+		assertThat(result.failedRules()).containsExactly("FIRST", "THIRD");
 	}
 
 	@Test

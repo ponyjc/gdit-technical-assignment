@@ -68,7 +68,8 @@ With no failures the status is `VALID`.
 | Rule signature | `validate` returns a list of field errors; empty means passed | One source of truth, can report several fields, easy to test. Replaces a Laravel-style `$fail` callback |
 | API | `POST /api/v1/applications/validate` returns `200` for valid and invalid | A failed edit is a result, not a request error |
 | Unknown JSON fields | Rejected with `400` | A misspelled field must not be silently ignored |
-| Coercion | Fractional counts and numeric enum values are rejected | Silent conversion would hide bad data |
+| Coercion | Text, numbers and booleans are not converted into each other. Fractional counts, numeric enum values and dates other than `YYYY-MM-DD` text are rejected | Silent conversion would hide bad data. The assignment does not require it either way; this accepts the types its samples use |
+| Error bodies | `400` problem response naming the field, never the submitted value | Parser messages quote values, which could include an SSN |
 | Persistence | None | Not required by the assignment |
 
 ## Assumptions

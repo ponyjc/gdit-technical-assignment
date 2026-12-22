@@ -31,7 +31,7 @@ src/main/java/com/ponyjc/fafsa/
                RequiredFieldsRule, SsnRule, StudentAgeRule, DependencyStatusRule,
                MaritalStatusRule, IncomeRule, HouseholdRule, StateCodeRule,
                IndependentParentIncomeRule
-  api/         ValidationController, ApiExceptionHandler
+  api/         ValidationController, ApiExceptionHandler, JsonConfig, IsoDateDeserializer
 src/main/resources/application.properties
 ```
 
@@ -65,7 +65,7 @@ public interface ValidationRule {
 
 public record FieldError(String field, String message) {}
 public record RuleResult(String rule, RuleOutcome outcome, Severity severity, List<FieldError> errors) {}
-public record ValidationResult(ValidationStatus status, List<RuleResult> results) {}
+public record ValidationResult(ValidationStatus status, List<RuleResult> results) {} // plus failedRules()
 
 public class ValidationEngine {
     public ValidationEngine(List<ValidationRule> rules);
@@ -96,6 +96,8 @@ Required fields: `studentInfo.firstName`, `.lastName`, `.ssn`, `.dateOfBirth`, `
 
 - `ValidationController`: `POST /api/v1/applications/validate`; logs status and failed rule codes.
 - `ApiExceptionHandler`: turns unreadable requests into a `400` problem response naming the field, without echoing its value.
+- `JsonConfig`: stops the parser ignoring or converting bad input, and reads blank values as missing.
+- `IsoDateDeserializer`: accepts dates only as `YYYY-MM-DD` text.
 
 ### Test support
 
@@ -224,12 +226,15 @@ The fixed test clock is 2026-06-15 UTC. "Skipped" means `appliesTo` returns fals
 | `invalidSampleReportsAllSevenViolations` | `200`, `INVALID`; exactly the 7 required rules `FAILED` |
 | `warningOnlyIsValidWithWarnings` | `VALID_WITH_WARNINGS` |
 | `emptyObjectReportsRequiredFields` | `200`, `INVALID` |
+| `blankValuesCountAsMissing` (enum, date, number and text fields) | reported by `REQUIRED_FIELDS` |
 | `malformedJsonIsRejected` | `400` |
-| `unreadableValueIsRejected` (bad date, `"maybe"`, enum `0`, count `1.5`) | `400` naming the field |
+| `unreadableValueIsRejected` (bad date, numeric or array date, `"maybe"`, enum `0`, count `1.5`, text/number/boolean swaps) | `400` naming the field |
 | `unknownFieldIsRejected` | `400` |
 | `responseNeverEchoesSsn` | submitted SSN absent from the body |
+| `unreadableRequestDoesNotLeakValues` | submitted value absent from the `400` body and the logs |
 
 The two sample payloads from the assignment are stored in `src/test/resources`.
+This class starts the whole application, so it replaces the generated context test from phase 1.
 
 ## 4. Phases
 

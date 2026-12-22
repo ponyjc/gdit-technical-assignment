@@ -65,7 +65,7 @@ With no failures the status is `VALID`.
 | Decision | Choice | Reason |
 |---|---|---|
 | Stack | Java 21, Spring Boot 4.2.1, Maven wrapper | Matches the team's Java/Spring stack; no local Maven needed |
-| Failure signature | `fail.on(field, message)` | One rule can report several fields; close to Laravel's `$fail` |
+| Rule signature | `validate` returns a list of field errors; empty means passed | One source of truth, can report several fields, easy to test. Replaces a Laravel-style `$fail` callback |
 | API | `POST /api/v1/applications/validate` returns `200` for valid and invalid | A failed edit is a result, not a request error |
 | Unknown JSON fields | Rejected with `400` | A misspelled field must not be silently ignored |
 | Coercion | Fractional counts and numeric enum values are rejected | Silent conversion would hide bad data |

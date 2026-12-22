@@ -40,7 +40,7 @@ public interface ValidationRule {
 
     default boolean appliesTo(FafsaApplication app) { return true; }
 
-    void validate(FafsaApplication app, Fail fail);  // fail.on(field, message)
+    List<FieldError> validate(FafsaApplication app); // empty list means passed
 }
 ```
 
@@ -142,7 +142,7 @@ Order would start to matter if we added input normalization, or an expensive che
 | D3 | Registration | Explicit ordered `List` | `@Component` + `@Order` scanning | **Approved** |
 | D4 | Order and failure handling | Order affects reporting only; run every rule | Laravel-style `bail` per rule | **Approved** |
 | D5 | Missing data | `RequiredFieldsRule` reports it; dependent rules skip | Each rule checks its own presence | **Approved** |
-| D6 | Failure signature | `fail.on(field, message)` callback | Return `List<Violation>` | **Approved** |
+| D6 | Rule signature | Return `List<FieldError>`; empty means passed | `fail.on(field, message)` callback, `boolean`, `RuleOutcome` | **Approved** (changed from the callback during phase 2 review) |
 | D7 | Severity | `ERROR` and `WARNING`, with one warning rule | Add `INFO` | **Approved** |
 | D8 | Status | `INVALID`, `VALID_WITH_WARNINGS`, `VALID` | Valid/invalid only | **Approved** |
 | D9 | Java | Java 21, installed with winget | Java 25, Docker build | **Approved** |

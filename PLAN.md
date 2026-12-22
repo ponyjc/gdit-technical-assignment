@@ -23,8 +23,8 @@ Base package `com.ponyjc.fafsa`.
 src/main/java/com/ponyjc/fafsa/
   FafsaEditProcessorApplication.java
   model/       FafsaApplication, StudentInfo, SpouseInfo, Household, Income,
-               DependencyStatus, MaritalStatus
-  validation/  ValidationRule, Fail, ValidationEngine, ValidationConfig,
+               DependencyStatus, MaritalStatus, Values (blank and masking helpers)
+  validation/  ValidationRule, ValidationEngine, ValidationConfig,
                ValidationResult, RuleResult, FieldError,
                Severity, RuleOutcome, ValidationStatus
   validation/rules/
@@ -60,11 +60,8 @@ public interface ValidationRule {
     String code();
     default Severity severity() { return Severity.ERROR; }
     default boolean appliesTo(FafsaApplication app) { return true; }
-    void validate(FafsaApplication app, Fail fail);
+    List<FieldError> validate(FafsaApplication app); // empty list means passed
 }
-
-@FunctionalInterface
-public interface Fail { void on(String field, String message); }
 
 public record FieldError(String field, String message) {}
 public record RuleResult(String rule, RuleOutcome outcome, Severity severity, List<FieldError> errors) {}
@@ -105,7 +102,6 @@ Required fields: `studentInfo.firstName`, `.lastName`, `.ssn`, `.dateOfBirth`, `
 | Class | Purpose |
 |---|---|
 | `TestApplications` | builder that starts from a valid application, so each test changes only what it needs |
-| `RuleRunner` | runs one rule and returns its `FieldError` list |
 
 ## 3. Tests
 
@@ -116,7 +112,7 @@ The fixed test clock is 2026-06-15 UTC. "Skipped" means `appliesTo` returns fals
 | Test | Expected |
 |---|---|
 | `passingRuleIsReportedAsPassed` | `PASSED`, status `VALID` |
-| `failingRuleKeepsEveryError` | two `fail.on` calls give two errors |
+| `failingRuleKeepsEveryError` | a rule returning two errors reports both |
 | `ruleThatDoesNotApplyIsSkippedAndNotRun` | `SKIPPED`, `validate` not called |
 | `allRulesRunAfterAFailureInListOrder` | later rules run; results match list order |
 | `statusReflectsWorstSeverity` | warning only gives `VALID_WITH_WARNINGS`; any error gives `INVALID` |
@@ -217,6 +213,8 @@ The fixed test clock is 2026-06-15 UTC. "Skipped" means `appliesTo` returns fals
 | Test | Expected |
 |---|---|
 | `toStringMasksSsns` | neither student nor spouse SSN appears |
+| `missingNestedObjectsBecomeEmpty` | student, spouse, household and income are not `null` |
+| `blankStringsBecomeNull` | blank names, SSNs and state are `null`; other values are unchanged |
 
 ### `ValidationApiTest` (`@SpringBootTest` with MockMvc, fixed clock)
 

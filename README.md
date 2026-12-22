@@ -54,6 +54,9 @@ curl.exe -X POST http://localhost:8080/api/v1/applications/validate -H "Content-
 
 On Linux or macOS, use `curl` in place of `curl.exe`.
 
+For more scenarios, import [the Postman collection](postman/fafsa-edit-processor.postman_collection.json). It covers
+valid, warning, invalid and rejected requests, and each one checks its own result.
+
 ### Request
 
 ```json
@@ -157,6 +160,4 @@ for example bad JSON, a wrong type, or an unknown or repeated field:
 
 ## Time spent
 
-About 3 hours on 21–22 December, using GitHub Copilot, which is longer than the suggested 2 hours.
-This is elapsed time from the first prompt, including design discussion and review after each phase.
-It excludes an overnight break.
+About 3 hours on 21–22 December, using GitHub Copilot.

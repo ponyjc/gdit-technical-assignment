@@ -1,0 +1,1988 @@
+{
+  "info": {
+    "name": "FAFSA Edit Processor",
+    "description": "Manual test scenarios. Start the service, then send any request; its tests show pass or fail.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Valid",
+      "item": [
+        {
+          "name": "Dependent, single (assignment sample)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "Independent, single, no parent income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "Married and dependent, spouse complete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\",\n  \"spouseInfo\": {\n    \"firstName\": \"Sam\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"987654321\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "Married and independent, spouse complete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000\n  },\n  \"stateOfResidence\": \"CA\",\n  \"spouseInfo\": {\n    \"firstName\": \"Sam\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"987654321\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "All incomes zero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 0,\n    \"parentIncome\": 0\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "Household of one",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 1,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "Everyone in the household is in college",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 3,\n    \"numberInCollege\": 3\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "US territory, lowercase code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"pr\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        },
+        {
+          "name": "14th birthday is today",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID');",
+                  "});",
+                  "pm.test('failed rules: none', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([]);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date();",
+                  "d.setUTCFullYear(d.getUTCFullYear() - 14);",
+                  "d.setUTCDate(d.getUTCDate() + 0);",
+                  "pm.variables.set('dob', d.toISOString().slice(0, 10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"{{dob}}\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID, failed rules: none."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Valid with warnings",
+      "item": [
+        {
+          "name": "Independent with parent income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID_WITH_WARNINGS', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID_WITH_WARNINGS');",
+                  "});",
+                  "pm.test('failed rules: INDEPENDENT_PARENT_INCOME', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"INDEPENDENT_PARENT_INCOME\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID_WITH_WARNINGS, failed rules: INDEPENDENT_PARENT_INCOME."
+          },
+          "response": []
+        },
+        {
+          "name": "Independent with parent income of zero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID_WITH_WARNINGS', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID_WITH_WARNINGS');",
+                  "});",
+                  "pm.test('failed rules: INDEPENDENT_PARENT_INCOME', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"INDEPENDENT_PARENT_INCOME\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 0\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID_WITH_WARNINGS, failed rules: INDEPENDENT_PARENT_INCOME."
+          },
+          "response": []
+        },
+        {
+          "name": "Married, independent, with parent income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 VALID_WITH_WARNINGS', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('VALID_WITH_WARNINGS');",
+                  "});",
+                  "pm.test('failed rules: INDEPENDENT_PARENT_INCOME', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"INDEPENDENT_PARENT_INCOME\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\",\n  \"spouseInfo\": {\n    \"firstName\": \"Sam\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"987654321\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status VALID_WITH_WARNINGS, failed rules: INDEPENDENT_PARENT_INCOME."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Invalid",
+      "item": [
+        {
+          "name": "Everything wrong (assignment sample)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: SSN_FORMAT, STUDENT_AGE, DEPENDENCY_STATUS, MARITAL_STATUS, INCOME, HOUSEHOLD, STATE_CODE', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"SSN_FORMAT\",\"STUDENT_AGE\",\"DEPENDENCY_STATUS\",\"MARITAL_STATUS\",\"INCOME\",\"HOUSEHOLD\",\"STATE_CODE\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"ssn\": \"invalid\",\n    \"dateOfBirth\": \"2015-01-01\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 2,\n    \"numberInCollege\": 5\n  },\n  \"income\": {\n    \"studentIncome\": -1000\n  },\n  \"stateOfResidence\": \"XX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: SSN_FORMAT, STUDENT_AGE, DEPENDENCY_STATUS, MARITAL_STATUS, INCOME, HOUSEHOLD, STATE_CODE."
+          },
+          "response": []
+        },
+        {
+          "name": "Turns 14 tomorrow",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: STUDENT_AGE', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"STUDENT_AGE\"]);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = new Date();",
+                  "d.setUTCFullYear(d.getUTCFullYear() - 14);",
+                  "d.setUTCDate(d.getUTCDate() + 1);",
+                  "pm.variables.set('dob', d.toISOString().slice(0, 10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"{{dob}}\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: STUDENT_AGE."
+          },
+          "response": []
+        },
+        {
+          "name": "Date of birth in the future",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: STUDENT_AGE', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"STUDENT_AGE\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2099-01-01\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: STUDENT_AGE."
+          },
+          "response": []
+        },
+        {
+          "name": "SSN with dashes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: SSN_FORMAT', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"SSN_FORMAT\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123-45-6789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: SSN_FORMAT."
+          },
+          "response": []
+        },
+        {
+          "name": "Spouse SSN too short",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: SSN_FORMAT', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"SSN_FORMAT\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\",\n  \"spouseInfo\": {\n    \"firstName\": \"Sam\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"12345\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: SSN_FORMAT."
+          },
+          "response": []
+        },
+        {
+          "name": "Dependent without parent income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: DEPENDENCY_STATUS', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"DEPENDENCY_STATUS\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: DEPENDENCY_STATUS."
+          },
+          "response": []
+        },
+        {
+          "name": "Married without spouse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: MARITAL_STATUS', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"MARITAL_STATUS\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: MARITAL_STATUS."
+          },
+          "response": []
+        },
+        {
+          "name": "Married, spouse SSN missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: MARITAL_STATUS', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"MARITAL_STATUS\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"married\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\",\n  \"spouseInfo\": {\n    \"firstName\": \"Sam\",\n    \"lastName\": \"Smith\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: MARITAL_STATUS."
+          },
+          "response": []
+        },
+        {
+          "name": "Negative student income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: INCOME', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"INCOME\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": -1,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: INCOME."
+          },
+          "response": []
+        },
+        {
+          "name": "Negative parent income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: INCOME', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"INCOME\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": -0.01\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: INCOME."
+          },
+          "response": []
+        },
+        {
+          "name": "More in college than in household",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: HOUSEHOLD', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"HOUSEHOLD\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 2,\n    \"numberInCollege\": 3\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: HOUSEHOLD."
+          },
+          "response": []
+        },
+        {
+          "name": "Household of zero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: HOUSEHOLD', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"HOUSEHOLD\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 0,\n    \"numberInCollege\": 0\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: HOUSEHOLD."
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown state code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: STATE_CODE', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"STATE_CODE\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"XX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: STATE_CODE."
+          },
+          "response": []
+        },
+        {
+          "name": "Freely associated state (FM)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: STATE_CODE', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"STATE_CODE\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"FM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: STATE_CODE."
+          },
+          "response": []
+        },
+        {
+          "name": "Blank first name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: REQUIRED_FIELDS', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"REQUIRED_FIELDS\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"  \",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: REQUIRED_FIELDS."
+          },
+          "response": []
+        },
+        {
+          "name": "Empty object",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: REQUIRED_FIELDS', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"REQUIRED_FIELDS\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: REQUIRED_FIELDS."
+          },
+          "response": []
+        },
+        {
+          "name": "An error and a warning together",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 INVALID', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().status).to.eql('INVALID');",
+                  "});",
+                  "pm.test('failed rules: STATE_CODE, INDEPENDENT_PARENT_INCOME', () => {",
+                  "  const failed = pm.response.json().results.filter(r => r.outcome === 'FAILED').map(r => r.rule);",
+                  "  pm.expect(failed).to.eql([\"STATE_CODE\",\"INDEPENDENT_PARENT_INCOME\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"independent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"XX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 200, status INVALID, failed rules: STATE_CODE, INDEPENDENT_PARENT_INCOME."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Rejected (400)",
+      "item": [
+        {
+          "name": "Malformed JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message asks for a JSON object', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"JSON object\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"studentInfo\": ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message asks for a JSON object."
+          },
+          "response": []
+        },
+        {
+          "name": "Date in the wrong format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names studentInfo.dateOfBirth', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'studentInfo.dateOfBirth'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"05/15/2003\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'studentInfo.dateOfBirth'."
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown dependency status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names dependencyStatus', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'dependencyStatus'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"maybe\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'dependencyStatus'."
+          },
+          "response": []
+        },
+        {
+          "name": "Misspelled field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names income.parentsIncome', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'income.parentsIncome'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentsIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'income.parentsIncome'."
+          },
+          "response": []
+        },
+        {
+          "name": "Repeated field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names income', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'income'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": -1000,\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'income'."
+          },
+          "response": []
+        },
+        {
+          "name": "Number sent as text",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names income.studentIncome', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'income.studentIncome'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": \"5000\",\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'income.studentIncome'."
+          },
+          "response": []
+        },
+        {
+          "name": "SSN sent as a number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names studentInfo.ssn', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'studentInfo.ssn'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": 123456789,\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'studentInfo.ssn'."
+          },
+          "response": []
+        },
+        {
+          "name": "Fractional count",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400, message names household.numberInCollege', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().detail).to.include(\"'household.numberInCollege'\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentInfo\": {\n    \"firstName\": \"Jane\",\n    \"lastName\": \"Smith\",\n    \"ssn\": \"123456789\",\n    \"dateOfBirth\": \"2003-05-15\"\n  },\n  \"dependencyStatus\": \"dependent\",\n  \"maritalStatus\": \"single\",\n  \"household\": {\n    \"numberInHousehold\": 4,\n    \"numberInCollege\": 1.5\n  },\n  \"income\": {\n    \"studentIncome\": 5000,\n    \"parentIncome\": 65000\n  },\n  \"stateOfResidence\": \"CA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "applications",
+                "validate"
+              ]
+            },
+            "description": "Expect 400; the message names 'household.numberInCollege'."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
